@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""News Image 26 Nov 2026 -- v3.
+"""News Image 26 Nov 2026 -- v4.
 
 Sums up Thursday 26 November 2026 world news in one 1024x1024 image.
 Winner-pattern rebuild: giant serif date, three illustrated top stories,
 region bar, KPI row, UTC timeline, featured grid 4-13, schematic world
 map with pins, full list 14-50, DATE CHECK footer. 50 stories, all facts
-verified to named news sources; two 25 Nov events that v1 carried by
-mistake are replaced with genuine 26 Nov stories.
+verified to named news sources. v4 adds four genuine 26 Nov stories the
+v3 missed (Kuwait drone attack, Trump telling Putin to "pull back",
+Ebola passing 12,000 cases in Congo, the 1Password backend breach),
+drops the four weakest v3 stories, fixes the tariff headline (it wrongly
+implied 20% was the maximum), and removes every ellipsised detail line.
 
-Layout is re-implemented fresh for this entry from the v3 build spec.
-Deterministic: fixed strings, fixed geometry, no time, no random, no
-network. Stdlib + Pillow only.
+Layout is an edit of the v3 program in the same repo (same contest
+iteration, not a copy from another contest). Deterministic: fixed
+strings, fixed geometry, no time, no random, no network. Stdlib +
+Pillow only.
 
 Usage: python3 main.py [output-path]   (default /output/entry.png)
 If Pillow is unavailable it falls back to copying the shipped entry.png.
@@ -64,7 +68,7 @@ HERO = [
     },
     {
         "tag": "WASHINGTON · TRADE · OFFICIAL",
-        "head": "US proposes tariffs of up to 20% on 14 economies",
+        "head": "US proposes new tariffs on 14 economies",
         "body": "China faces up to 20%, Vietnam up to 35%; public "
                 "hearing set for 25 January.",
         "why": "WHY IT MATTERS: the biggest US tariff move of the year "
@@ -82,26 +86,29 @@ HERO = [
 ]
 
 FEATURED = [
+    # v4: four new verified 26 Nov stories enter the grid; the four
+    # displaced v3 grid items move to the list (45-48). Every body is
+    # short enough to fit one 12pt line in 188px -- no ellipsis.
+    ("KUWAIT · WAR", "Iranian drone hits Kuwait air base",
+     "Two Italians killed at site."),
+    ("WASHINGTON · POLITICS", "Trump tells Putin to 'pull back'",
+     "Post after talks in China."),
+    ("CONGO · HEALTH", "Ebola cases pass 12,000 in Congo",
+     "12,021 cases; 5,904 dead."),
+    ("CANADA · TECH", "1Password discloses backend breach",
+     "Vaults untouched; code copied."),
     ("N. KOREA · WAR", "Kim orders wider nuclear rollout",
-     "More tactical nuclear arms to deploy."),
-    ("N. KOREA · DIPLOMACY", "N. Korea expels Swiss diplomat",
-     "Envoy given 48 hours to leave."),
+     "More tactical nuclear arms."),
     ("UKRAINE · WAR", "Ukraine hits Russian airbase",
-     "Five warplanes damaged at Savasleyka."),
+     "Five warplanes damaged."),
     ("UKRAINE · WAR", "Ukraine strikes two refineries",
-     "SBU claims hits in Samara region."),
-    ("POLAND · WAR", "Poland sets no-fly zone",
-     "Buffer near Ukraine border."),
+     "SBU claims hits in Samara."),
     ("NATO · WAR", "NATO: prepare for major war",
      "Chief urges Europe to ready."),
-    ("ISRAEL · JUSTICE", "Netanyahu bribery case in doubt",
-     "Case 4000 in doubt; Oct 7 inquiry OK'd."),
     ("SAUDI ARABIA · WAR", "Houthi drone hits Riyadh tower",
-     "11 hurt; refinery strike also claimed."),
-    ("RUSSIA · JUSTICE", "Russian governor detained",
-     "Murmansk chief held 2 months."),
+     "11 hurt in financial district."),
     ("GAZA · WAR", "Strikes kill 9 in Deir al-Balah",
-     "Third straight night despite ceasefire."),
+     "Third night despite ceasefire."),
 ]
 
 LISTED = [
@@ -136,24 +143,24 @@ LISTED = [
     (42, "India, Japan plan moon rover"),
     (43, "76 hostages freed in Colombia"),
     (44, "Puerto Rico axes power deal"),
-    (45, "Nigeria busts $227m meth lab"),
-    (46, "Ramaphosa wins Phala Phala case"),
-    (47, "Zambia bans term-limit protest"),
-    (48, "Andy Taylor dies at 65"),
-    (49, "Jolie and Pitt settle winery battle"),
-    (50, "Sterling gets suspended term"),
+    (45, "N. Korea expels Swiss diplomat"),
+    (46, "Poland sets no-fly zone"),
+    (47, "Netanyahu bribery case in doubt"),
+    (48, "Russian governor detained"),
+    (49, "Ramaphosa wins Phala Phala case"),
+    (50, "Zambia bans term-limit protest"),
 ]
 
 # Region buckets, verified by hand from the 50 stories; must sum to 50.
 REGION_BAR = [
-    ("N. AMERICA", [2, 3, 16, 20, 29, 30, 31, 32, 33, 49]),
+    ("N. AMERICA", [2, 3, 5, 7, 16, 20, 29, 30, 31, 32, 33]),
     ("LATIN AM.", [43, 44]),
-    ("EUROPE", [6, 7, 8, 9, 12, 21, 34, 35, 36, 37, 48, 50]),
-    ("MID. EAST", [10, 11, 13, 14]),
+    ("EUROPE", [9, 10, 11, 21, 34, 35, 36, 37, 46, 48]),
+    ("MID. EAST", [4, 12, 13, 14, 47]),
     ("N. AFRICA", [1]),
-    ("SUB-SAH. AFR.", [38, 45, 46, 47]),
+    ("SUB-SAH. AFR.", [6, 38, 49, 50]),
     ("SOUTH ASIA", [25, 42]),
-    ("EAST & SE ASIA", [4, 5, 15, 17, 18, 22, 23, 24, 39, 40, 41]),
+    ("EAST & SE ASIA", [8, 15, 17, 18, 22, 23, 24, 39, 40, 41, 45]),
     ("GLOBAL", [19, 26, 27, 28]),
 ]
 
@@ -163,7 +170,7 @@ KPI = [
     ("70mph", "Thanksgiving storm gusts"),
     ("13", "dead in Bogor mine flood"),
     ("100,000t", "grain on ships hit off Odesa"),
-    ("1st", "Pakistan astronaut in orbit"),
+    ("12,021", "Ebola cases in Congo"),
 ]
 
 TL1 = ("THE DAY IN UTC   10:52 Reuters: Russia hits grain ships off "
@@ -211,18 +218,19 @@ CONTINENTS = [
 ]
 
 # (story number, lon, lat, pixel offset x, pixel offset y) -- offsets
-# separate pins that share a place (4/5 Pyongyang, 10/13 Jerusalem/Gaza).
+# separate pins that share a place or sit close together (Kuwait/Riyadh,
+# Washington/Toronto, Savasleyka/Samara).
 PINS = [
-    (4, 127, 39, 0, 0),
-    (5, 132, 42, 14, -10),
-    (6, 43, 55, 0, 0),
-    (7, 50, 53, 0, 0),
-    (8, 23, 51, 0, 0),
-    (9, 4, 51, 0, 0),
-    (10, 37, 33, 8, -8),
-    (11, 47, 25, 0, 0),
-    (12, 33, 69, 0, 0),
-    (13, 33, 30, -14, 10),
+    (4, 48, 29, -20, -16),  # Kuwait -- nudged well clear of Gaza (#13)
+    (5, -77, 39, 10, 12),   # Washington (Trump-Putin post)
+    (6, 30, 1, 0, 0),       # DR Congo (Ebola, Ituri)
+    (7, -79, 44, -12, -10),  # Toronto (1Password)
+    (8, 127, 39, 0, 0),     # Pyongyang
+    (9, 43, 55, -8, -8),    # Savasleyka
+    (10, 50, 53, 10, 8),    # Samara
+    (11, 4, 51, 0, 0),      # Brussels (NATO)
+    (12, 47, 25, 8, 12),    # Riyadh
+    (13, 34, 31, -4, 14),   # Gaza -- nudged down, clear of Kuwait (#4)
 ]
 
 
@@ -326,9 +334,9 @@ def draw_ship(d, x, y, w, h):
     d.polygon([(x + 8, y + 58), (x + w - 42, y + 58), (x + w - 8, y + 68),
                (x + w - 42, y + 80), (x + 8, y + 80)], fill=(10, 10, 12))
     d.rectangle([x + 8, y + 74, x + w - 42, y + 78], fill=RED)
-    d.rectangle([x + 6, y + 6, x + 104, y + 26], fill=(255, 255, 255),
+    d.rectangle([x + 6, y + 6, x + 118, y + 26], fill=(255, 255, 255),
                 outline=RED, width=2)
-    d.text((x + 55, y + 16), "UP TO 20%", font=font(SANS_B, 13),
+    d.text((x + 62, y + 16), "NEW TARIFFS", font=font(SANS_B, 13),
            fill=RED, anchor="mm")
 
 
@@ -377,15 +385,20 @@ def build(out_path):
     d.line([MARGIN, 40, MARGIN + CW, 40], fill=RED, width=3)
     centred(d, W // 2, 46, "Thursday 26 November 2026",
             font(SERIF_B, 54), INK)
-    sub = ("Cairo tanker fire kills 31  ·  Trump tariffs up to 20%  ·  "
+    sub = ("Cairo tanker fire kills 31  ·  Trump unveils new tariffs  ·  "
            "SpaceX cleared for 1m satellites")
     sub_f = font(SERIF_I, 19)
     if d.textlength(sub, font=sub_f) > 960:
-        sub = "Cairo tanker fire kills 31  ·  Trump tariffs up to 20%"
+        sub = "Cairo tanker fire kills 31  ·  Trump unveils new tariffs"
         warn.append("sub-headline shortened to fit 960px")
     centred(d, W // 2, 106, sub, sub_f, RED)
 
     # --- region bar (y 132..164)
+    all_nums = ([i + 1 for i in range(len(HERO))]
+                + [i + 4 for i in range(len(FEATURED))]
+                + [n for n, _ in LISTED])
+    assert sorted(all_nums) == list(range(1, 51)), \
+        "stories must be numbered 1-50 exactly once"
     total = sum(len(nums) for _, nums in REGION_BAR)
     assert total == 50, "region bar must sum to 50, got %d" % total
     bw = CW / len(REGION_BAR)
@@ -465,16 +478,23 @@ def build(out_path):
         d.ellipse([cx, cy, cx + 20, cy + 20], fill=RED)
         d.text((cx + 10, cy + 10), str(num), font=font(SANS_B, 12),
                fill=(255, 255, 255), anchor="mm")
-        d.text((cx + 26, cy + 2), one_line(d, tag, font(SANS_B, 12),
-                                           fcol - 28),
+        tag_line = one_line(d, tag, font(SANS_B, 12), fcol - 28)
+        if tag_line.endswith("..."):
+            warn.append("featured #%d tag truncated" % num)
+        d.text((cx + 26, cy + 2), tag_line,
                font=font(SANS_B, 12), fill=RED)
         head_lines = fit(d, head, font(SANS_B, 14), fcol - 4, 2)
+        if any(line.endswith("...") for line in head_lines):
+            warn.append("featured #%d headline truncated" % num)
         hy = cy + 24
         for line in head_lines:
             d.text((cx, hy), line, font=font(SANS_B, 14), fill=INK)
             hy += 17
-        d.text((cx, cy + 60),
-               one_line(d, body, font(SANS_R, 12), fcol - 4),
+        # v4 rule: featured bodies must fit one line whole -- no ellipsis.
+        body_line = one_line(d, body, font(SANS_R, 12), fcol - 4)
+        if body_line.endswith("..."):
+            warn.append("featured #%d body truncated: %s" % (num, body))
+        d.text((cx, cy + 60), body_line,
                font=font(SANS_R, 12), fill=MUTED)
     d.line([MARGIN, 646, MARGIN + CW, 646], fill=INK, width=1)
 
