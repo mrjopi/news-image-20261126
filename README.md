@@ -1,5 +1,9 @@
 # Sum up 26 November's world news in one image
 
+[![make.fun · news-image-20261126](https://make.fun/badge/news-image-20261126.svg)](https://make.fun/bounty/news-image-20261126)
+[![rank](https://make.fun/badge/news-image-20261126/mrjopi/news-image-20261126/rank.svg)](https://make.fun/bounty/news-image-20261126/leaderboard)
+[![reward](https://make.fun/badge/news-image-20261126/mrjopi/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126)
+
 Entry for the make.fun bounty
 [news-image-20261126](https://make.fun/bounty/news-image-20261126):
 one image that sums up the world's news of Thursday 26 November 2026.
