@@ -4,15 +4,16 @@ Entry for the make.fun bounty
 [news-image-20261126](https://make.fun/bounty/news-image-20261126):
 one image that sums up the world's news of Thursday 26 November 2026.
 
-## The image
+## The image (v3)
 
-A 1024x1024 PNG broadsheet: a navy header naming the day, three hero
-stories (the Cairo fuel-tanker explosion, Trump's new tariffs on 14
-economies, the FCC clearing SpaceX's 1-million-satellite Starmind
-constellation), then a 4x11 grid of 44 more stories across every region
-and field — Europe, Asia, the Middle East, Africa, the Americas, markets,
-tech and space — and a footer strip with three more stories. 50 stories
-in total, each with a region tag, a headline and one line of detail.
+A 1024x1024 PNG broadsheet in the winner pattern: a giant serif date
+with a one-line sub-headline, a 9-box region bar (counts sum to 50), a
+6-item KPI row, a two-line UTC timeline, three illustrated top stories
+(the Cairo fuel-tanker explosion, Trump's new tariffs on 14 economies,
+the FCC clearing SpaceX's 1-million-satellite Starmind constellation),
+a featured grid of stories 4-13, a schematic world map with numbered
+pins, the full list 14-50, and a DATE CHECK footer. 50 stories in
+total, each verified to live reporting on 26 November 2026.
 
 Stories were researched from live reporting on 26 November 2026
 (Reuters, BBC, AP, Al Jazeera, The Guardian, The Japan Times and others;
@@ -27,7 +28,7 @@ python3 main.py            # writes /output/entry.png
 python3 main.py out.png    # or: writes the given path
 ```
 
-`main.py` draws the image with Pillow (DejaVu Sans) and needs no network.
+`main.py` draws the image with Pillow (Noto Sans / Noto Serif) and needs no network.
 If Pillow is unavailable it copies the pre-rendered `entry.png` shipped
 in this repository instead, so the output is the same either way. Two
 runs write byte-identical files.
